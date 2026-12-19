@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "brand": {
+    "name": "Syllabus Peer",
+    "homepage": "https://instinct-agent124.github.io/study-network-peer/",
+    "description": "A small peer agent network that parses a syllabus into sections. Published so another agentic site can load it."
+  },
+  "networks": [
+    {
+      "name": "syllabus_peer",
+      "front_man": "syllabus_reader",
+      "hocon": "./.network.json",
+      "description": "Turns pasted syllabus text into ordered sections."
+    }
+  ],
+  "llm": {
+    "byok": true,
+    "default_router": { "provider": "openai", "base_url": "https://api.openai.com/v1", "model": "gpt-4o-mini" },
+    "allowed_routers": ["openai", "gemini", "custom"]
+  },
+  "peer_policy": { "default": "deny", "allow": [] }
+}
